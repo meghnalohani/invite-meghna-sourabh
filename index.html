@@ -13,6 +13,25 @@
 <body>
   <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
 
+  <audio
+    id="bgMusic"
+    src="assets/audio/sajna-darshan-raval.mp3"
+    preload="auto"
+    loop
+    playsinline
+  ></audio>
+  <button
+    type="button"
+    class="music-toggle is-paused"
+    id="musicToggle"
+    aria-label="Play Sajna by Darshan Raval"
+    aria-pressed="false"
+    title="Sajna — Darshan Raval"
+  >
+    <span class="music-toggle-icon" aria-hidden="true"></span>
+    <span class="music-toggle-label">Music</span>
+  </button>
+
   <main class="invite">
     <!-- 1. Shri Ganesh -->
     <section class="card card-ganesh" data-animate="grow" aria-label="ॐ श्री गणेशाय नमः">
@@ -94,14 +113,12 @@
       <div class="h-scroll" id="eventsScroll">
         <article class="event-card event-light" data-event="mehndi" tabindex="0">
           <img class="event-bg" src="assets/events/mehendi.jpg" alt="" />
-          <div class="event-scrim"></div>
           <div class="event-copy">
-            <p class="event-day">21ST</p>
-            <p class="event-date">FEB 2027, SATURDAY</p>
+            <p class="event-day">22ND</p>
+            <p class="event-date">FEB 2027, MONDAY</p>
             <p class="event-blurb">Join us for a colourful morning of mehendi, laughter and music</p>
             <h3 class="event-title">Haathon Mein Pyaar</h3>
             <p class="event-meta">11:00 am onwards</p>
-            <p class="event-meta">at Blessings Banquets &amp; Resort, Ranchi</p>
           </div>
           <div class="dress-code">
             <span class="dress-label">Dress code</span>
@@ -111,31 +128,27 @@
 
         <article class="event-card event-dark" data-event="sangeet" tabindex="0">
           <img class="event-bg" src="assets/events/sangeet.jpg" alt="" />
-          <div class="event-scrim"></div>
           <div class="event-copy">
-            <p class="event-day">21ST</p>
-            <p class="event-date">FEB 2027, SATURDAY</p>
+            <p class="event-day">22ND</p>
+            <p class="event-date">FEB 2027, MONDAY</p>
             <p class="event-blurb">A night of song, dance, laughter and unforgettable memories</p>
             <h3 class="event-title">Yeh Shaam Mastani</h3>
-            <p class="event-meta">7:00 pm onwards</p>
-            <p class="event-meta">at Blessings Banquets &amp; Resort, Ranchi</p>
+            <p class="event-meta">5:00 pm onwards</p>
           </div>
           <div class="dress-code">
             <span class="dress-label">Dress code</span>
-            <span class="dress-value">Party Dress</span>
+            <span class="dress-value">Your Party Best</span>
           </div>
         </article>
 
         <article class="event-card event-light" data-event="haldi" tabindex="0">
           <img class="event-bg" src="assets/events/haldi.jpg" alt="" />
-          <div class="event-scrim"></div>
           <div class="event-copy">
-            <p class="event-day">22ND</p>
-            <p class="event-date">FEB 2027, SUNDAY</p>
-            <p class="event-blurb">Join us for a bright and joyful haldi morning filled with turmeric, tradition and smiles</p>
-            <h3 class="event-title">Phoolon Wali Haldi</h3>
-            <p class="event-meta">11:00 am onwards</p>
-            <p class="event-meta">at Blessings Banquets &amp; Resort, Ranchi</p>
+            <p class="event-day">23RD</p>
+            <p class="event-date">FEB 2027, TUESDAY</p>
+            <p class="event-blurb">A joyful morning of turmeric, tradition and smiles</p>
+            <h3 class="event-title event-title-stack">Phoolon Wali<br />Haldi</h3>
+            <p class="event-meta">10:00 am onwards</p>
           </div>
           <div class="dress-code">
             <span class="dress-label">Dress code</span>
@@ -143,20 +156,18 @@
           </div>
         </article>
 
-        <article class="event-card event-dark" data-event="vivah" tabindex="0">
-          <img class="event-bg" src="assets/events/vivah.jpg" alt="" />
-          <div class="event-scrim"></div>
+        <article class="event-card event-light" data-event="vivah" tabindex="0">
+          <img class="event-bg" src="assets/events/shubh-vivaah3.jpeg" alt="" />
           <div class="event-copy">
             <p class="event-day">23RD</p>
-            <p class="event-date">FEB 2027, MONDAY</p>
-            <p class="event-blurb">Join us for a lively wedding evening as two families begin a beautiful journey together</p>
+            <p class="event-date">FEB 2027, TUESDAY</p>
+            <p class="event-blurb event-blurb-stack">Two families,<br />one beautiful new beginning</p>
             <h3 class="event-title">Shubh Vivah</h3>
-            <p class="event-meta">7:00 pm onwards</p>
-            <p class="event-meta">at Blessings Banquets &amp; Resort, Ranchi</p>
+            <p class="event-meta">6:00 pm onwards</p>
           </div>
           <div class="dress-code">
             <span class="dress-label">Dress code</span>
-            <span class="dress-value">Shimmer and Dazzle</span>
+            <span class="dress-value">Shimmer, Sparkle, Dazzle</span>
           </div>
         </article>
       </div>
@@ -295,11 +306,16 @@
 
   <!-- Fullscreen overlays -->
   <div class="overlay" id="eventOverlay" hidden>
-    <button type="button" class="overlay-close" data-close>&times;</button>
+    <button type="button" class="overlay-close" data-close aria-label="Close">
+      <span aria-hidden="true">&times;</span>
+    </button>
+    <p class="overlay-hint">Tap outside or × to close</p>
     <div class="overlay-body" id="eventOverlayBody"></div>
   </div>
   <div class="overlay" id="photoOverlay" hidden>
-    <button type="button" class="overlay-close" data-close>&times;</button>
+    <button type="button" class="overlay-close" data-close aria-label="Close">
+      <span aria-hidden="true">&times;</span>
+    </button>
     <img id="photoOverlayImg" alt="Photo" />
   </div>
 

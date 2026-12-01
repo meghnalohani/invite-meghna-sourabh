@@ -4,25 +4,35 @@
   // Shared Google Photos album for guest uploads
   const SHARE_PHOTOS_URL = "https://photos.app.goo.gl/REPLACE_WITH_ALBUM_LINK";
 
+  // Built from reference/photos — IMG_1663 & IMG_1722 first, then the rest
   const PHOTO_FILES = [
-    "photo_04.jpg",
-    "photo_07.jpg",
-    "photo_16.jpg",
-    "photo_05.jpg",
-    "photo_06.jpg",
+    "photo_01.jpg",
     "photo_02.jpg",
     "photo_03.jpg",
+    "photo_04.jpg",
+    "photo_05.jpg",
+    "photo_06.jpg",
+    "photo_07.jpg",
+    "photo_08.jpg",
+    "photo_09.jpg",
+    "photo_10.jpg",
+    "photo_11.jpg",
+    "photo_12.jpg",
+    "photo_13.jpg",
+    "photo_14.jpg",
+    "photo_15.jpg",
+    "photo_16.jpg",
     "photo_17.jpg",
     "photo_18.jpg",
     "photo_19.jpg",
     "photo_20.jpg",
     "photo_21.jpg",
-    "photo_14.jpg",
-    "photo_15.jpg",
-    "photo_09.jpg",
-    "photo_10.jpg",
+    "photo_22.jpg",
+    "photo_23.jpg",
+    "photo_24.jpg",
   ];
 
+  // family_01 = 4dcda7d2-...-3CDB31F3FA9E first, then remaining family-images
   const FAMILY_PHOTO_FILES = [
     "family_01.jpg",
     "family_02.jpg",
@@ -122,8 +132,8 @@
       "Meghna Lohani & Sourabh Akash — celebrations at Blessings Banquets and Resort, Ranchi"
     );
     const location = encodeURIComponent("Blessings Banquets and Resort");
-    // 22 Feb 2027 9:00 AM IST → 23 Feb 2027 11:00 PM IST
-    const dates = "20270222T033000Z/20270223T173000Z";
+    // 22 Feb 2027 10:00 AM IST → 23 Feb 2027 11:00 PM IST
+    const dates = "20270222T043000Z/20270223T173000Z";
     const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`;
     window.open(url, "_blank", "noopener,noreferrer");
   });
@@ -259,12 +269,21 @@
   }
 
   document.querySelectorAll("[data-close]").forEach((btn) => {
-    btn.addEventListener("click", closeOverlays);
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closeOverlays();
+    });
   });
 
   [eventOverlay, photoOverlay].forEach((overlay) => {
     overlay.addEventListener("click", (e) => {
-      if (e.target === overlay) closeOverlays();
+      if (e.target.closest("[data-close]")) {
+        closeOverlays();
+        return;
+      }
+      if (e.target.closest(".overlay-body") || e.target.closest("#photoOverlayImg")) return;
+      closeOverlays();
     });
   });
 
@@ -293,5 +312,74 @@
   const sharePhotosLink = document.getElementById("sharePhotosLink");
   if (sharePhotosLink) {
     sharePhotosLink.href = SHARE_PHOTOS_URL;
+  }
+
+  /* ---------- Background music: Sajna — Darshan Raval ---------- */
+  const bgMusic = document.getElementById("bgMusic");
+  const musicToggle = document.getElementById("musicToggle");
+  const MUSIC_KEY = "invite-music-playing";
+
+  function setMusicUi(playing) {
+    if (!musicToggle) return;
+    musicToggle.classList.toggle("is-playing", playing);
+    musicToggle.classList.toggle("is-paused", !playing);
+    musicToggle.setAttribute("aria-pressed", playing ? "true" : "false");
+    musicToggle.setAttribute(
+      "aria-label",
+      playing
+        ? "Pause Sajna by Darshan Raval"
+        : "Play Sajna by Darshan Raval"
+    );
+  }
+
+  async function playMusic() {
+    if (!bgMusic) return false;
+    try {
+      bgMusic.volume = 0.55;
+      await bgMusic.play();
+      sessionStorage.setItem(MUSIC_KEY, "1");
+      setMusicUi(true);
+      return true;
+    } catch {
+      setMusicUi(false);
+      return false;
+    }
+  }
+
+  function pauseMusic() {
+    if (!bgMusic) return;
+    bgMusic.pause();
+    sessionStorage.setItem(MUSIC_KEY, "0");
+    setMusicUi(false);
+  }
+
+  if (bgMusic && musicToggle) {
+    setMusicUi(false);
+
+    musicToggle.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      if (bgMusic.paused) await playMusic();
+      else pauseMusic();
+    });
+
+    // Browsers block autoplay with sound — start on first tap/scroll interaction
+    const unlockMusic = async () => {
+      if (sessionStorage.getItem(MUSIC_KEY) === "0") return;
+      const started = await playMusic();
+      if (started) {
+        document.removeEventListener("pointerdown", unlockMusic);
+        document.removeEventListener("touchstart", unlockMusic);
+        document.removeEventListener("keydown", unlockMusic);
+      }
+    };
+
+    document.addEventListener("pointerdown", unlockMusic, { passive: true });
+    document.addEventListener("touchstart", unlockMusic, { passive: true });
+    document.addEventListener("keydown", unlockMusic);
+
+    bgMusic.addEventListener("play", () => setMusicUi(true));
+    bgMusic.addEventListener("pause", () => {
+      if (!bgMusic.ended) setMusicUi(false);
+    });
   }
 })();
