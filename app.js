@@ -32,7 +32,7 @@
     "photo_24.jpg",
   ];
 
-  // family_01 = 4dcda7d2-...-3CDB31F3FA9E first, then remaining family-images
+  // family_01 = family1.jpg first; previous lead photo removed from carousel
   const FAMILY_PHOTO_FILES = [
     "family_01.jpg",
     "family_02.jpg",
@@ -318,6 +318,8 @@
   const bgMusic = document.getElementById("bgMusic");
   const musicToggle = document.getElementById("musicToggle");
   const MUSIC_KEY = "invite-music-playing";
+  let musicReady = false;
+  let musicUnlocking = false;
 
   function setMusicUi(playing) {
     if (!musicToggle) return;
@@ -337,10 +339,12 @@
     try {
       bgMusic.volume = 0.55;
       await bgMusic.play();
+      musicReady = true;
       sessionStorage.setItem(MUSIC_KEY, "1");
       setMusicUi(true);
       return true;
-    } catch {
+    } catch (err) {
+      console.warn("Music play failed:", err);
       setMusicUi(false);
       return false;
     }
@@ -356,25 +360,40 @@
   if (bgMusic && musicToggle) {
     setMusicUi(false);
 
-    musicToggle.addEventListener("click", async (e) => {
-      e.stopPropagation();
-      if (bgMusic.paused) await playMusic();
-      else pauseMusic();
+    bgMusic.addEventListener("error", () => {
+      console.warn(
+        "Missing audio file. Add assets/audio/sajna-darshan-raval.mp3"
+      );
+      musicToggle.title = "Add Sajna MP3 to assets/audio to enable music";
+      setMusicUi(false);
     });
 
-    // Browsers block autoplay with sound — start on first tap/scroll interaction
-    const unlockMusic = async () => {
+    musicToggle.addEventListener("click", async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      musicUnlocking = true;
+      if (bgMusic.paused) await playMusic();
+      else pauseMusic();
+      // Ignore the document unlock handler that may fire around this tap
+      setTimeout(() => {
+        musicUnlocking = false;
+      }, 400);
+    });
+
+    // Browsers block autoplay with sound — start on first page interaction
+    const unlockMusic = async (e) => {
+      if (musicUnlocking) return;
+      if (e?.target?.closest?.("#musicToggle")) return;
       if (sessionStorage.getItem(MUSIC_KEY) === "0") return;
+      if (!bgMusic.paused) return;
       const started = await playMusic();
       if (started) {
         document.removeEventListener("pointerdown", unlockMusic);
-        document.removeEventListener("touchstart", unlockMusic);
         document.removeEventListener("keydown", unlockMusic);
       }
     };
 
     document.addEventListener("pointerdown", unlockMusic, { passive: true });
-    document.addEventListener("touchstart", unlockMusic, { passive: true });
     document.addEventListener("keydown", unlockMusic);
 
     bgMusic.addEventListener("play", () => setMusicUi(true));
