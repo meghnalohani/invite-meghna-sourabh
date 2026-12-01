@@ -1,0 +1,18 @@
+node_modules/
+.DS_Store
+*.log
+reference/
+.vercel
+assets/extracted/
+assets/extracted1/
+assets/extracted2/
+assets/thumbs/
+# working/preview crops from PDF extraction (not used by the site)
+assets/art/_*
+assets/art/*_clean.jpg
+assets/art/*_preview*
+assets/art/**/*.tmp.*
+assets/art/share_extract/
+assets/art/wishes_extract/
+
+

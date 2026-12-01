@@ -1,0 +1,8 @@
+node_modules
+reference
+.git
+*.log
+assets/extracted
+assets/thumbs
+assets/art/_tmp_*
+package-lock.json

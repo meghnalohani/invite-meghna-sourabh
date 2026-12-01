@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fbf5e6" />
+  <title>Meghna & Sourabh — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
+
+  <main class="invite">
+    <!-- 1. Shri Ganesh -->
+    <section class="card card-ganesh" data-animate="grow" aria-label="ॐ श्री गणेशाय नमः">
+      <img class="card-photo-bg" src="assets/art/ganesh_card.jpg" alt="ॐ श्री गणेशाय नमः — Shri Ganesh wedding blessing" />
+    </section>
+
+    <!-- 2. Scroll -->
+    <section class="card card-scroll" data-animate="rise">
+      <img class="art art-scroll-tl anim-grow" src="assets/art/scroll_floral_tl_t.png" alt="" />
+      <img class="art art-scroll-br anim-grow" src="assets/art/scroll_floral_br_t.png" alt="" />
+      <div class="scroll-stage">
+        <div class="scroll-roll" id="scrollToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="scrollOpen">
+          <div class="scroll-rod top"></div>
+          <div class="scroll-paper closed" id="scrollClosed">
+            <span class="monogram" aria-label="Monogram M S">
+              <span class="mono-letter">M</span>
+              <span class="mono-letter mono-s">S</span>
+            </span>
+          </div>
+          <div class="scroll-paper open" id="scrollOpen" hidden>
+            <span class="monogram small" aria-hidden="true">
+              <span class="mono-letter">M</span>
+              <span class="mono-letter mono-s">S</span>
+            </span>
+            <p class="invite-label">Wedding Invitation</p>
+            <h1 class="couple-name">Meghna Lohani</h1>
+            <p class="amp">&amp;</p>
+            <h1 class="couple-name">Sourabh Akash</h1>
+            <button type="button" class="date-pill" id="addToCalendar" aria-label="Add to Google Calendar">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h3V2zm13 8H4v10h16V10zM4 8h16V6H4v2z"/></svg>
+              22nd–23rd Feb 2027
+            </button>
+            <p class="date-hint">Tap the date to add it to Google Calendar</p>
+            <p class="venue-line">Blessings Banquets &amp; Resort, Ranchi</p>
+          </div>
+          <div class="scroll-rod bottom"></div>
+        </div>
+        <p class="tap-hint" id="scrollHint">Tap the scroll to open</p>
+      </div>
+    </section>
+
+    <!-- 3. Blessings -->
+    <section class="card card-blessings" data-animate="drop">
+      <img class="art art-bell art-bell-a anim-drop" src="assets/art/blessings_hang_1.jpg" alt="" />
+      <img class="art art-bell art-bell-b anim-drop" src="assets/art/blessings_hang_2.jpg" alt="" />
+      <div class="card-inner blessings-copy">
+        <p class="eyebrow italic">With the blessings of</p>
+        <h2 class="display-name">Parents</h2>
+        <div class="parents-names">
+          <p class="parent-line">Mr. Sujit Kumar and Mrs. Poonam Lohani</p>
+          <p class="parent-line">Mr. Anand Gupta and Mrs. Anju Gupta</p>
+        </div>
+      </div>
+      <img class="art art-lotuses anim-rise" src="assets/art/blessings_lotuses.jpg" alt="" aria-hidden="true" />
+    </section>
+
+    <!-- 4. Families -->
+    <section class="card card-families" data-animate="grow">
+      <img class="art art-fam-tl anim-grow" src="assets/art/families_floral_tl.jpg" alt="" />
+      <img class="art art-fam-br anim-grow" src="assets/art/families_floral_br.jpg" alt="" />
+      <div class="card-inner families-copy">
+        <p class="body-line italic fam-invite">
+          The Lohani and The Gupta families<br />
+          request your gracious presence<br />
+          at the wedding of
+        </p>
+        <h2 class="display-name fam-name">Meghna Lohani</h2>
+        <p class="with-gold">WITH</p>
+        <h2 class="display-name fam-name">Sourabh Akash</h2>
+      </div>
+    </section>
+
+    <!-- 5. Celebrations -->
+    <section class="card card-celebrations" data-animate="rise">
+      <div class="section-head">
+        <p class="eyebrow">The celebrations</p>
+        <p class="swipe-note">Swipe sideways · tap a card to open</p>
+      </div>
+      <div class="h-scroll" id="eventsScroll">
+        <article class="event-card event-light" data-event="mehndi" tabindex="0">
+          <img class="event-bg" src="assets/events/mehendi.jpg" alt="" />
+          <div class="event-scrim"></div>
+          <div class="event-copy">
+            <p class="event-day">21ST</p>
+            <p class="event-date">FEB 2027, SATURDAY</p>
+            <p class="event-blurb">Join us for a colourful morning of mehendi, laughter and music</p>
+            <h3 class="event-title">Haathon Mein Pyaar</h3>
+            <p class="event-meta">11:00 am onwards</p>
+            <p class="event-meta">at Blessings Banquets &amp; Resort, Ranchi</p>
+          </div>
+          <div class="dress-code">
+            <span class="dress-label">Dress code</span>
+            <span class="dress-value">Shades of Green</span>
+          </div>
+        </article>
+
+        <article class="event-card event-dark" data-event="sangeet" tabindex="0">
+          <img class="event-bg" src="assets/events/sangeet.jpg" alt="" />
+          <div class="event-scrim"></div>
+          <div class="event-copy">
+            <p class="event-day">21ST</p>
+            <p class="event-date">FEB 2027, SATURDAY</p>
+            <p class="event-blurb">A night of song, dance, laughter and unforgettable memories</p>
+            <h3 class="event-title">Yeh Shaam Mastani</h3>
+            <p class="event-meta">7:00 pm onwards</p>
+            <p class="event-meta">at Blessings Banquets &amp; Resort, Ranchi</p>
+          </div>
+          <div class="dress-code">
+            <span class="dress-label">Dress code</span>
+            <span class="dress-value">Party Dress</span>
+          </div>
+        </article>
+
+        <article class="event-card event-light" data-event="haldi" tabindex="0">
+          <img class="event-bg" src="assets/events/haldi.jpg" alt="" />
+          <div class="event-scrim"></div>
+          <div class="event-copy">
+            <p class="event-day">22ND</p>
+            <p class="event-date">FEB 2027, SUNDAY</p>
+            <p class="event-blurb">Join us for a bright and joyful haldi morning filled with turmeric, tradition and smiles</p>
+            <h3 class="event-title">Phoolon Wali Haldi</h3>
+            <p class="event-meta">11:00 am onwards</p>
+            <p class="event-meta">at Blessings Banquets &amp; Resort, Ranchi</p>
+          </div>
+          <div class="dress-code">
+            <span class="dress-label">Dress code</span>
+            <span class="dress-value">Pastel Garden Party</span>
+          </div>
+        </article>
+
+        <article class="event-card event-dark" data-event="vivah" tabindex="0">
+          <img class="event-bg" src="assets/events/vivah.jpg" alt="" />
+          <div class="event-scrim"></div>
+          <div class="event-copy">
+            <p class="event-day">23RD</p>
+            <p class="event-date">FEB 2027, MONDAY</p>
+            <p class="event-blurb">Join us for a lively wedding evening as two families begin a beautiful journey together</p>
+            <h3 class="event-title">Shubh Vivah</h3>
+            <p class="event-meta">7:00 pm onwards</p>
+            <p class="event-meta">at Blessings Banquets &amp; Resort, Ranchi</p>
+          </div>
+          <div class="dress-code">
+            <span class="dress-label">Dress code</span>
+            <span class="dress-value">Shimmer and Dazzle</span>
+          </div>
+        </article>
+      </div>
+      <div class="dots-nav" id="eventsDots" aria-hidden="true"></div>
+    </section>
+
+    <!-- 6. Our Photos -->
+    <section class="card card-photos" data-animate="rise">
+      <div class="section-head">
+        <p class="eyebrow">Our Photos</p>
+        <p class="swipe-note">Swipe sideways · tap a photo to open</p>
+      </div>
+      <div class="h-scroll photos-scroll" id="photosScroll">
+        <!-- filled by JS from assets/photos -->
+      </div>
+      <div class="dots-nav" id="photosDots" aria-hidden="true"></div>
+    </section>
+
+    <!-- 7. RSVP -->
+    <section class="card card-rsvp" data-animate="grow">
+      <img class="art art-rsvp-tr anim-grow" src="assets/art/rsvp_floral_tr.jpg" alt="" />
+      <img class="art art-rsvp-bl anim-grow" src="assets/art/rsvp_floral_bl.jpg" alt="" />
+      <div class="card-inner rsvp-copy">
+        <p class="body-line italic">Your gracious presence will make our celebration truly special</p>
+        <p class="body-line italic">We look forward to celebrating this joyous occasion with you</p>
+        <h2 class="display-name rsvp-title">RSVP</h2>
+        <ul class="rsvp-list">
+          <li>
+            <span class="rsvp-name">Shri Lohani Family</span>
+            <a class="rsvp-phone" href="tel:+910000000001">+91 XXXXX XXX01</a>
+          </li>
+          <li>
+            <span class="rsvp-name">Shri Gupta Family</span>
+            <a class="rsvp-phone" href="tel:+910000000002">+91 XXXXX XXX02</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 8. Venue -->
+    <section class="card card-venue" data-animate="rise">
+      <img class="art art-venue-tr anim-grow" src="assets/art/venue_floral_tr_t.png" alt="" />
+      <div class="card-inner venue-copy">
+        <p class="eyebrow caps">The Venue</p>
+        <h2 class="display-name venue-name">Blessings Banquets<br />&amp; Resort</h2>
+        <p class="body-line">Ranchi, Jharkhand</p>
+        <p class="body-line italic">All celebrations are held at the resort grounds</p>
+        <a
+          class="maps-btn"
+          href="https://maps.app.goo.gl/oTXftGhK8kWzdueG7"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
+          <span>Open in Google Maps</span>
+        </a>
+      </div>
+      <img class="art art-venue-footer anim-rise" src="assets/art/venue_footer_t_v2.png" alt="" />
+    </section>
+
+    <!-- 9. Send your wishes -->
+    <section class="card card-wishes" data-animate="rise">
+      <img class="art art-wishes-tl anim-grow" src="assets/art/wishes_floral_tl.jpg" alt="" />
+      <div class="card-inner wishes-copy">
+        <p class="eyebrow caps wishes-for">For Meghna &amp; Sourabh</p>
+        <h2 class="display-name wishes-title">Send your wishes</h2>
+        <form class="wishes-form" id="wishesForm">
+          <label class="visually-hidden" for="wishName">Your name</label>
+          <input
+            id="wishName"
+            class="wish-input"
+            type="text"
+            name="name"
+            autocomplete="name"
+            placeholder="Your name"
+            required
+          />
+          <label class="visually-hidden" for="wishMessage">Write a message for the couple</label>
+          <textarea
+            id="wishMessage"
+            class="wish-input wish-message"
+            name="message"
+            rows="5"
+            placeholder="Write a message for the couple"
+            required
+          ></textarea>
+          <button type="submit" class="wishes-btn" id="sendWishes">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            <span>Send wishes</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 10. Share your photos -->
+    <section class="card card-share" data-animate="rise">
+      <img class="art art-share-tr anim-grow" src="assets/art/share_floral_tr.jpg" alt="" />
+      <div class="card-inner share-copy">
+        <p class="eyebrow caps share-for">For Meghna &amp; Sourabh</p>
+        <h2 class="display-name share-title">Share your photos</h2>
+        <p class="body-line italic share-blurb">
+          Clicked a lovely moment of the couple?<br />
+          Add it to their wedding album.
+        </p>
+        <a
+          class="share-dropzone"
+          id="sharePhotosLink"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg class="share-cam" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <path fill="currentColor" d="M9 3 7.17 5H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.17L15 3H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2.5A2.5 2.5 0 1 0 12 8a2.5 2.5 0 0 0 0 5z"/>
+          </svg>
+          <span class="share-drop-main">Tap to add photos of the couple</span>
+          <span class="share-drop-sub">Opens the shared album</span>
+        </a>
+      </div>
+      <img class="art art-share-lotuses anim-rise" src="assets/art/share_lotuses.jpg" alt="" aria-hidden="true" />
+    </section>
+
+    <!-- 11. Family photos -->
+    <section class="card card-family-photos" data-animate="rise">
+      <div class="section-head family-photos-head">
+        <p class="eyebrow caps family-photos-kicker">With love</p>
+        <h2 class="display-name family-photos-title">Our families</h2>
+        <p class="body-line italic family-photos-blurb">Moments that brought us here</p>
+        <p class="swipe-note">Swipe sideways · tap a photo to open</p>
+      </div>
+      <div class="h-scroll photos-scroll" id="familyPhotosScroll">
+        <!-- filled by JS from assets/family-photos -->
+      </div>
+      <div class="dots-nav" id="familyPhotosDots" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <!-- Fullscreen overlays -->
+  <div class="overlay" id="eventOverlay" hidden>
+    <button type="button" class="overlay-close" data-close>&times;</button>
+    <div class="overlay-body" id="eventOverlayBody"></div>
+  </div>
+  <div class="overlay" id="photoOverlay" hidden>
+    <button type="button" class="overlay-close" data-close>&times;</button>
+    <img id="photoOverlayImg" alt="Photo" />
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

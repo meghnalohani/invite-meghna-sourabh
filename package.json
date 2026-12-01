@@ -1,0 +1,18 @@
+{
+  "name": "invite-meghna-sourabh",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mobile-first wedding invitation for Meghna & Sourabh",
+  "scripts": {
+    "start": "npx --yes serve -l 5173 .",
+    "dev": "npx --yes serve -l 5173 ."
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "pdfjs-dist": "^6.5.438",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}
