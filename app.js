@@ -182,6 +182,48 @@
 
   setupSnapDots(eventsScroll, eventsDots);
 
+  // First-visit hint: gently slide to the next event and back so guests know to swipe
+  (function hintEventsSwipe() {
+    const HINT_KEY = "invite-events-hint-seen";
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || localStorage.getItem(HINT_KEY)) return;
+    const cards = eventsScroll.querySelectorAll(".event-card");
+    if (cards.length < 2 || !("IntersectionObserver" in window)) return;
+
+    let timers = [];
+    let cancelled = false;
+    const cancel = () => {
+      cancelled = true;
+      timers.forEach(clearTimeout);
+      timers = [];
+    };
+    ["pointerdown", "touchstart", "wheel", "keydown"].forEach((evt) =>
+      eventsScroll.addEventListener(evt, cancel, { once: true, passive: true })
+    );
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        localStorage.setItem(HINT_KEY, "1");
+        const start = eventsScroll.scrollLeft;
+        const next = cards[1].offsetLeft - (eventsScroll.clientWidth - cards[1].offsetWidth) / 2;
+        timers.push(
+          setTimeout(() => {
+            if (cancelled) return;
+            eventsScroll.scrollTo({ left: next, behavior: "smooth" });
+          }, 700),
+          setTimeout(() => {
+            if (cancelled) return;
+            eventsScroll.scrollTo({ left: start, behavior: "smooth" });
+          }, 2200)
+        );
+      },
+      { threshold: 0.6 }
+    );
+    io.observe(eventsScroll);
+  })();
+
   function openEvent(card) {
     eventOverlayBody.innerHTML = "";
     const clone = card.cloneNode(true);
