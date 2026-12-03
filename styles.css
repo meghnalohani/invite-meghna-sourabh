@@ -1178,10 +1178,18 @@ a {
 }
 
 .card-venue .card-inner {
-  justify-content: flex-start;
-  padding-top: 16%;
-  padding-bottom: 40%;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 26% 12% 40%;
   z-index: 3;
+}
+
+.card-venue .eyebrow,
+.card-venue .venue-name,
+.card-venue .body-line {
+  width: 100%;
+  text-align: center;
 }
 
 .card-venue .venue-name {

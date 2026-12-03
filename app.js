@@ -4,52 +4,24 @@
   // Shared Google Photos album for guest uploads
   const SHARE_PHOTOS_URL = "https://photos.app.goo.gl/REPLACE_WITH_ALBUM_LINK";
 
-  // Built from reference/photos — IMG_1663 & IMG_1722 first, then the rest
+  // Remaining files in assets/photos (numeric order)
   const PHOTO_FILES = [
+    "photo_00.jpg",
     "photo_01.jpg",
     "photo_02.jpg",
     "photo_03.jpg",
-    "photo_04.jpg",
-    "photo_05.jpg",
-    "photo_06.jpg",
-    "photo_07.jpg",
-    "photo_08.jpg",
-    "photo_09.jpg",
-    "photo_10.jpg",
-    "photo_11.jpg",
-    "photo_12.jpg",
-    "photo_13.jpg",
-    "photo_14.jpg",
+    "photo_4.jpg",
     "photo_15.jpg",
-    "photo_16.jpg",
     "photo_17.jpg",
-    "photo_18.jpg",
-    "photo_19.jpg",
-    "photo_20.jpg",
-    "photo_21.jpg",
-    "photo_22.jpg",
     "photo_23.jpg",
-    "photo_24.jpg",
   ];
 
-  // family_01 = family1.jpg first; previous lead photo removed from carousel
+  // Remaining files in assets/family-photos; family_01 stays first
   const FAMILY_PHOTO_FILES = [
     "family_01.jpg",
-    "family_02.jpg",
-    "family_03.jpg",
     "family_04.jpg",
-    "family_05.jpg",
-    "family_06.jpg",
-    "family_07.jpg",
-    "family_08.jpg",
-    "family_09.jpg",
-    "family_10.jpg",
     "family_11.jpg",
-    "family_12.jpg",
-    "family_13.jpg",
     "family_14.jpg",
-    "family_15.jpg",
-    "family_16.jpg",
   ];
 
   /* ---------- Scroll-in observers ---------- */
@@ -182,11 +154,10 @@
 
   setupSnapDots(eventsScroll, eventsDots);
 
-  // First-visit hint: gently slide to the next event and back so guests know to swipe
+  // Each visit: gently slide to the next event and back so guests know to swipe
   (function hintEventsSwipe() {
-    const HINT_KEY = "invite-events-hint-seen";
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion || localStorage.getItem(HINT_KEY)) return;
+    if (reduceMotion) return;
     const cards = eventsScroll.querySelectorAll(".event-card");
     if (cards.length < 2 || !("IntersectionObserver" in window)) return;
 
@@ -205,7 +176,6 @@
       (entries) => {
         if (!entries[0].isIntersecting) return;
         io.disconnect();
-        localStorage.setItem(HINT_KEY, "1");
         const start = eventsScroll.scrollLeft;
         const next = cards[1].offsetLeft - (eventsScroll.clientWidth - cards[1].offsetWidth) / 2;
         timers.push(
@@ -269,6 +239,69 @@
 
   setupSnapDots(photosScroll, photosDots);
 
+  // Advance one photo every 2 seconds, then loop
+  function autoSwipePhotos(scroller) {
+    if (!scroller) return;
+    const cards = () => [...scroller.querySelectorAll(".photo-card")];
+    if (cards().length < 2) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let timer = 0;
+    let holding = false;
+
+    const currentIndex = () => {
+      const items = cards();
+      const center = scroller.scrollLeft + scroller.clientWidth / 2;
+      let best = 0;
+      let bestDist = Infinity;
+      items.forEach((el, i) => {
+        const mid = el.offsetLeft + el.offsetWidth / 2;
+        const dist = Math.abs(mid - center);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = i;
+        }
+      });
+      return best;
+    };
+
+    const rowIsVisible = () => {
+      const rect = scroller.getBoundingClientRect();
+      return rect.bottom > 0 && rect.top < window.innerHeight;
+    };
+
+    const advance = () => {
+      if (holding || document.hidden || !rowIsVisible()) return;
+      if (photoOverlay && !photoOverlay.hidden) return;
+      const items = cards();
+      if (items.length < 2) return;
+      const next = items[(currentIndex() + 1) % items.length];
+      const left = next.offsetLeft - (scroller.clientWidth - next.offsetWidth) / 2;
+      scroller.scrollTo({
+        left,
+        behavior: reduceMotion ? "auto" : "smooth",
+      });
+    };
+
+    const arm = () => {
+      clearInterval(timer);
+      timer = setInterval(advance, 2000);
+    };
+
+    scroller.addEventListener("pointerdown", () => {
+      holding = true;
+    }, { passive: true });
+    const release = () => {
+      if (!holding) return;
+      holding = false;
+      arm();
+    };
+    scroller.addEventListener("pointerup", release, { passive: true });
+    scroller.addEventListener("pointercancel", release, { passive: true });
+
+    arm();
+  }
+
   /* ---------- Family photos ---------- */
   const familyPhotosScroll = document.getElementById("familyPhotosScroll");
   const familyPhotosDots = document.getElementById("familyPhotosDots");
@@ -302,6 +335,9 @@
     "assets/family-photos",
     "Family photo"
   );
+
+  autoSwipePhotos(photosScroll);
+  autoSwipePhotos(familyPhotosScroll);
 
   /* ---------- Overlay close ---------- */
   function closeOverlays() {
@@ -356,12 +392,13 @@
     sharePhotosLink.href = SHARE_PHOTOS_URL;
   }
 
-  /* ---------- Background music: Sajna — Darshan Raval ---------- */
+  /* ---------- Background music: Kudmayi (film version), from 0:10 ---------- */
   const bgMusic = document.getElementById("bgMusic");
   const musicToggle = document.getElementById("musicToggle");
-  const MUSIC_KEY = "invite-music-playing";
-  let musicReady = false;
+  const MUSIC_START = 10;
   let musicUnlocking = false;
+  let userPaused = false;
+  let pausedByHide = false;
 
   function setMusicUi(playing) {
     if (!musicToggle) return;
@@ -370,43 +407,84 @@
     musicToggle.setAttribute("aria-pressed", playing ? "true" : "false");
     musicToggle.setAttribute(
       "aria-label",
-      playing
-        ? "Pause Sajna by Darshan Raval"
-        : "Play Sajna by Darshan Raval"
+      playing ? "Pause Kudmayi" : "Play Kudmayi"
     );
+  }
+
+  function whenMusicReady() {
+    if (bgMusic.readyState >= 1) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const onReady = () => {
+        bgMusic.removeEventListener("error", onError);
+        resolve();
+      };
+      const onError = () => {
+        bgMusic.removeEventListener("loadedmetadata", onReady);
+        reject(new Error("audio failed to load"));
+      };
+      bgMusic.addEventListener("loadedmetadata", onReady, { once: true });
+      bgMusic.addEventListener("error", onError, { once: true });
+    });
+  }
+
+  function seekToStart() {
+    if (bgMusic.currentTime >= MUSIC_START) return Promise.resolve();
+    return new Promise((resolve) => {
+      const onSeeked = () => {
+        bgMusic.removeEventListener("seeked", onSeeked);
+        resolve();
+      };
+      bgMusic.addEventListener("seeked", onSeeked);
+      bgMusic.currentTime = MUSIC_START;
+    });
   }
 
   async function playMusic() {
     if (!bgMusic) return false;
+    userPaused = false;
+    pausedByHide = false;
     try {
       bgMusic.volume = 0.55;
+      await whenMusicReady();
+      await seekToStart();
       await bgMusic.play();
-      musicReady = true;
-      sessionStorage.setItem(MUSIC_KEY, "1");
       setMusicUi(true);
       return true;
     } catch (err) {
-      console.warn("Music play failed:", err);
-      setMusicUi(false);
-      return false;
+      const blocked = err && (err.name === "NotAllowedError" || err.name === "AbortError");
+      if (!blocked) console.warn("Music play failed:", err);
+      if (bgMusic.paused) setMusicUi(false);
+      else setMusicUi(true);
+      return !bgMusic.paused;
     }
   }
 
   function pauseMusic() {
     if (!bgMusic) return;
+    userPaused = true;
+    pausedByHide = false;
     bgMusic.pause();
-    sessionStorage.setItem(MUSIC_KEY, "0");
     setMusicUi(false);
+  }
+
+  function pauseForHide() {
+    if (!bgMusic || userPaused) return;
+    pausedByHide = true;
+    if (!bgMusic.paused) bgMusic.pause();
+    setMusicUi(false);
+  }
+
+  function resumeFromHide() {
+    if (!pausedByHide || userPaused || document.hidden) return;
+    playMusic();
   }
 
   if (bgMusic && musicToggle) {
     setMusicUi(false);
 
     bgMusic.addEventListener("error", () => {
-      console.warn(
-        "Missing audio file. Add assets/audio/sajna-darshan-raval.mp3"
-      );
-      musicToggle.title = "Add Sajna MP3 to assets/audio to enable music";
+      console.warn("Missing Kudmayi audio file in assets/audio");
+      musicToggle.title = "Add the Kudmayi MP3 to assets/audio to enable music";
       setMusicUi(false);
     });
 
@@ -416,17 +494,16 @@
       musicUnlocking = true;
       if (bgMusic.paused) await playMusic();
       else pauseMusic();
-      // Ignore the document unlock handler that may fire around this tap
       setTimeout(() => {
         musicUnlocking = false;
       }, 400);
     });
 
-    // Browsers block autoplay with sound — start on first page interaction
+    // Browsers often block sound until the first tap
     const unlockMusic = async (e) => {
       if (musicUnlocking) return;
       if (e?.target?.closest?.("#musicToggle")) return;
-      if (sessionStorage.getItem(MUSIC_KEY) === "0") return;
+      if (userPaused || document.hidden) return;
       if (!bgMusic.paused) return;
       const started = await playMusic();
       if (started) {
@@ -438,9 +515,25 @@
     document.addEventListener("pointerdown", unlockMusic, { passive: true });
     document.addEventListener("keydown", unlockMusic);
 
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) pauseForHide();
+      else resumeFromHide();
+    });
+    document.addEventListener("freeze", pauseForHide);
+    document.addEventListener("resume", resumeFromHide);
+    window.addEventListener("pagehide", pauseForHide);
+    window.addEventListener("pageshow", resumeFromHide);
+
     bgMusic.addEventListener("play", () => setMusicUi(true));
+    bgMusic.addEventListener("ended", () => {
+      bgMusic.currentTime = MUSIC_START;
+      if (!userPaused) playMusic();
+    });
     bgMusic.addEventListener("pause", () => {
       if (!bgMusic.ended) setMusicUi(false);
     });
+
+    // Start as soon as the page is open. The button only pauses and resumes.
+    playMusic();
   }
 })();
