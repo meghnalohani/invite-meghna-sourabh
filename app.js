@@ -21,6 +21,7 @@
     "family_01.jpg",
     "family_04.jpg",
     "family_11.jpg",
+    "family_12.jpeg",
     "family_14.jpg",
   ];
 
